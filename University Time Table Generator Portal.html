@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>University Time Table Generator Portal</title>
+
+<!-- CO1: Apply Internet Fundamentals, HTML & Basic CSS Styling -->
+<style>
+body{
+font-family:Arial;
+background:#f2f2f2;
+margin:0;
+}
+
+header{
+background:#2c3e50;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.container{
+width:80%;
+margin:auto;
+background:white;
+padding:20px;
+margin-top:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid black;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#3498db;
+color:white;
+}
+
+form{
+margin-top:20px;
+}
+
+button{
+padding:8px 15px;
+background:#3498db;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#2c3e50;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>University Time Table Generator Portal</h1>
+</header>
+
+<div class="container">
+
+<!-- CO2: Apply HTML Forms & Semantic Tags -->
+
+<section>
+<h2>Add Class Details</h2>
+
+<form id="classForm">
+
+<label>Day:</label>
+<select id="day">
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+</select>
+
+<br><br>
+
+<label>Time Slot:</label>
+<select id="time">
+<option value="1">9-10</option>
+<option value="2">10-11</option>
+<option value="3">11-12</option>
+<option value="4">12-1</option>
+</select>
+
+<br><br>
+
+<label>Subject:</label>
+<input type="text" id="subject" required>
+
+<br><br>
+
+<label>Faculty:</label>
+<input type="text" id="faculty" required>
+
+<br><br>
+
+<button type="submit">Add Class</button>
+
+</form>
+</section>
+
+<!-- Time Table Display -->
+
+<section>
+<h2>Generated Time Table</h2>
+
+<table id="timetable">
+
+<tr>
+<th>Day</th>
+<th>9-10</th>
+<th>10-11</th>
+<th>11-12</th>
+<th>12-1</th>
+</tr>
+
+<tr>
+<td>Monday</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+
+<tr>
+<td>Tuesday</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+
+<tr>
+<td>Wednesday</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+
+<tr>
+<td>Thursday</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+
+<tr>
+<td>Friday</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+
+</table>
+
+</section>
+
+<br>
+
+<!-- CO5: Advanced Feature – Download/Print Time Table -->
+
+<button onclick="printTable()">Download / Print Time Table</button>
+
+</div>
+
+<!-- CO3: JavaScript Programming Essentials -->
+
+<script>
+
+document.getElementById("classForm").addEventListener("submit",function(e){
+
+e.preventDefault()
+
+let day=document.getElementById("day").value
+let time=document.getElementById("time").value
+let subject=document.getElementById("subject").value
+let faculty=document.getElementById("faculty").value
+
+if(subject=="" || faculty==""){
+alert("Please enter all details")
+return
+}
+
+addClass(day,time,subject,faculty)
+
+})
+
+/* CO4: JavaScript Interactivity & DOM Manipulation */
+
+function addClass(day,time,subject,faculty){
+
+let table=document.getElementById("timetable")
+
+let rowIndex
+
+if(day=="Monday") rowIndex=1
+if(day=="Tuesday") rowIndex=2
+if(day=="Wednesday") rowIndex=3
+if(day=="Thursday") rowIndex=4
+if(day=="Friday") rowIndex=5
+
+let row=table.rows[rowIndex]
+
+row.cells[time].innerHTML=subject + "<br>" + faculty
+
+}
+
+/* CO5: Deployment Feature – Print/Download */
+
+function printTable(){
+window.print()
+}
+
+</script>
+
+</body>
+</html>
